@@ -179,6 +179,7 @@ function App() {
   };
 
   const handleClearHistory = async () => {
+    if (!window.confirm("Vols esborrar totes les històries de l’historial? Aquesta acció no es pot desfer.")) return;
     await historyService.clearHistory();
     setPresentations([]);
     setCurrentPresentation(null);
@@ -211,14 +212,20 @@ function App() {
         onSelect={handleSelectPresentation}
         onClear={handleClearHistory}
         isVisible={isHistoryVisible}
-        onToggle={() => setIsHistoryVisible(!isHistoryVisible)}
+        onToggle={() => {
+          setIsHistoryVisible(false);
+          document.getElementById('history-menu-button')?.focus();
+        }}
       />
 
       <div className={`main-content ${isHistoryVisible ? 'history-visible' : ''}`}>
         <button
           onClick={() => setIsHistoryVisible(!isHistoryVisible)}
+          id="history-menu-button"
           className="menu-button"
-          aria-label="Toggle History Panel"
+          aria-label={isHistoryVisible ? "Tancar l’historial" : "Obrir l’historial"}
+          aria-expanded={isHistoryVisible}
+          aria-controls="history-panel"
         >
           <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />

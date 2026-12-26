@@ -12,7 +12,7 @@ interface HistoryPanelProps {
 
 export const HistoryPanel: React.FC<HistoryPanelProps> = ({ presentations, onSelect, onClear, isVisible, onToggle }) => {
   return (
-    <aside className={`history-panel ${isVisible ? 'visible' : ''}`}>
+    <aside id="history-panel" className={`history-panel ${isVisible ? 'visible' : ''}`} aria-hidden={!isVisible} aria-label="Historial">
       <div className="history-header">
         <div className="history-title-group">
           <HistoryIcon />
@@ -21,7 +21,8 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({ presentations, onSel
         <button
           onClick={onToggle}
           className="panel-toggle-button"
-          aria-label="Tancar Historial"
+          tabIndex={isVisible ? 0 : -1}
+          aria-label="Tancar l’historial"
         >
           <CloseIcon />
         </button>
@@ -35,6 +36,7 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({ presentations, onSel
                 <button
                   onClick={() => onSelect(p)}
                   className="history-item-button"
+                  tabIndex={isVisible ? 0 : -1}
                 >
                   <p className="history-item-topic">{p.topic}</p>
                   <p className="history-item-style">{p.style.name}</p>
@@ -54,6 +56,7 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({ presentations, onSel
             <button
               onClick={onClear}
               className="clear-history-button"
+              tabIndex={isVisible ? 0 : -1}
             >
               <TrashIcon />
               <span>Netejar Historial</span>
